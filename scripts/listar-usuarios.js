@@ -1,7 +1,7 @@
-const Database = require("better-sqlite3");
+const { DatabaseSync } = require("node:sqlite");
 const path = require("path");
 
-const database = new Database(path.join(__dirname, "..", "data", "app.db"), { readonly: true });
+const database = new DatabaseSync(path.join(__dirname, "..", "data", "app.db"), { readOnly: true });
 const usuarios = database.prepare(`
     SELECT id, nome, email, criado_em
     FROM usuarios
