@@ -1,5 +1,8 @@
 # Conhecimento +50
 
+![Conhecimento +50 — pessoas reunidas em uma conversa](https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1400&q=85)
+
+
 Plataforma de troca de conhecimento e conexão para pessoas com 50 anos ou mais.
 
 ## Visão
