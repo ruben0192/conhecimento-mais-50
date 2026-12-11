@@ -1,7 +1,7 @@
 const express = require("express");
-const bcrypt = require("bcrypt");
+const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const Database = require("better-sqlite3");
+const { DatabaseSync } = require("node:sqlite");
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
@@ -20,7 +20,7 @@ if (!process.env.JWT_SECRET) {
 const dataDirectory = path.join(__dirname, "data");
 fs.mkdirSync(dataDirectory, { recursive: true });
 
-const database = new Database(path.join(dataDirectory, "app.db"));
+const database = new DatabaseSync(path.join(dataDirectory, "app.db"));
 
 database.exec(`
     CREATE TABLE IF NOT EXISTS usuarios (
