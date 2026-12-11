@@ -1,19 +1,21 @@
 {
-    "name": "conhecimento-mais-50",
-    "version": "1.0.0",
-    "description": "Comunidade para compartilhar conhecimentos entre pessoas com 50 anos ou mais",
-    "main": "server.js",
-    "scripts": {
-        "start": "node server.js",
-        "listar:usuarios": "node scripts/listar-usuarios.js",
-        "listar:logins": "node scripts/listar-logins.js"
-    },
-    "author": "Rubenilson dos Santos Júnior",
-    "license": "MIT",
-    "dependencies": {
-        "bcrypt": "^6.0.0",
-        "better-sqlite3": "^13.0.3",
-        "express": "^5.2.1",
-        "jsonwebtoken": "^9.0.3"
-    }
+  "name": "conhecimento-mais-50",
+  "version": "1.0.0",
+  "description": "Comunidade para compartilhar conhecimentos entre pessoas com 50 anos ou mais",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "listar:usuarios": "node scripts/listar-usuarios.js",
+    "listar:logins": "node scripts/listar-logins.js"
+  },
+  "author": "Rubenilson dos Santos Júnior",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
 }
