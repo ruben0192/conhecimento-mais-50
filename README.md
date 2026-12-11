@@ -28,36 +28,52 @@ Transformar a experiência em conexão, e a conexão em aprendizado contínuo. O
 
 ## Tecnologias
 
-- React + Vite no frontend
-- Java Spring Boot no backend
-- JWT para autenticação
-- PostgreSQL como banco principal
-- Node.js/Express para serviços e prototipagem local
+- Node.js + Express no servidor local, com SQLite (better-sqlite3), bcrypt e JWT
+- HTML, CSS e JavaScript em `public/`
+- React + Vite em `frontend/` (em desenvolvimento)
+- Java Spring Boot + PostgreSQL em `backend/` (em desenvolvimento)
 
 ## Como executar localmente
 
-1. Instale as dependências do servidor local:
+1. Instale as dependências:
+
    ```bash
    npm install
    ```
 
-2. Inicie o Conhecimento +50:
+2. Defina a chave do JWT (recomendado):
+
    ```bash
-   npm start
+   JWT_SECRET=uma-chave-longa-e-secreta npm start
    ```
 
+   Sem `JWT_SECRET`, o servidor gera uma chave temporária e os tokens deixam de valer ao reiniciar. A porta padrão é 3000 e pode ser alterada com `PORT`.
+
 3. Acesse no navegador:
+
    ```text
    http://localhost:3000
    ```
 
-O assistente de conhecimentos funciona em modo local. Para usar a rota de interpretação do backend Java, inicie o PostgreSQL e o Spring Boot:
+A pasta `data/` com o banco SQLite é criada automaticamente na primeira execução e não vai para o GitHub.
+
+Para usar a rota de interpretação do backend Java, inicie o PostgreSQL e o Spring Boot:
 
 ```bash
 docker compose up -d
 cd backend
 mvn spring-boot:run
 ```
+
+## Rotas do servidor local
+
+| Método | Rota | Descrição |
+| --- | --- | --- |
+| `GET` | `/` | Página principal |
+| `GET` | `/saude` | Verifica se o servidor está no ar |
+| `POST` | `/cadastro` | Cadastra usuário (nome, email e senha com pelo menos 6 caracteres) |
+| `POST` | `/login` | Faz login e retorna um token JWT |
+| `GET` | `/perfil` | Retorna o perfil do usuário logado (envie `Authorization: Bearer <token>`) |
 
 ## Ideia central
 
@@ -67,18 +83,18 @@ A experiência é um ativo. O Conhecimento +50 transforma sabedoria em conexão,
 
 ```text
 .
-├── backend/      # Backend Java Spring Boot
-├── frontend/     # Frontend em React + Vite
-├── docs/         # Documentação e materiais do produto
-├── public/       # Arquivos públicos do projeto
-├── data/         # Dados locais e arquivos auxiliares
-├── scripts/      # Scripts de utilidade
-├── package.json  # Configuração do projeto Node
-├── server.js     # Servidor local do projeto
-├── index.js      # Entrada da aplicação
-└── README.md     # Documentação do projeto
+├── backend/            # Backend Java Spring Boot (em desenvolvimento)
+├── frontend/           # Frontend em React + Vite (em desenvolvimento)
+├── docs/               # Documentação e materiais do produto
+├── public/             # Site servido pelo servidor local
+├── scripts/            # Scripts de utilidade
+├── docker-compose.yml  # PostgreSQL para o backend Java
+├── package.json        # Configuração do projeto Node
+├── server.js           # Entrada do servidor local
+├── index.js            # Servidor Express, cadastro, login e perfil
+└── README.md           # Documentação do projeto
 ```
 
 ## Licença
 
-MIT
+MIT — veja o arquivo [LICENSE](LICENSE).
