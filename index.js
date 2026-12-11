@@ -101,7 +101,7 @@ app.post("/cadastro", async (req, res) => {
 
         return res.status(201).json({ mensagem: "Cadastro realizado com sucesso!" });
     } catch (error) {
-        if (error.code === "SQLITE_CONSTRAINT_UNIQUE") {
+        if (error.code === "SQLITE_CONSTRAINT_UNIQUE" || String(error.message).includes("UNIQUE constraint failed")) {
             return res.status(409).json({ mensagem: "Este email já está cadastrado." });
         }
 
