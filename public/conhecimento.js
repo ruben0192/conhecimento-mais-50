@@ -173,3 +173,18 @@ document.querySelector("#ai-form").addEventListener("submit", async event => {
 
 const savedUser = readStore("conhecimento50:usuario", null); if (savedUser?.name) updateUser(savedUser.name);
 renderPeople(); renderSkills(); renderConnections();
+
+
+// Tamanho da letra (acessibilidade 50+)
+(function () {
+  var chave = "conhecimento-mais-50-fonte";
+  function aplicar(grande) {
+    document.documentElement.classList.toggle("font-large", grande);
+    try { localStorage.setItem(chave, grande ? "grande" : "normal"); } catch (e) {}
+  }
+  try { aplicar(localStorage.getItem(chave) === "grande"); } catch (e) {}
+  var maior = document.getElementById("font-large");
+  var normal = document.getElementById("font-normal");
+  if (maior) maior.addEventListener("click", function () { aplicar(true); });
+  if (normal) normal.addEventListener("click", function () { aplicar(false); });
+})();
